@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="Arquitetura Torre de Controle SLA e OTIF">
+  <defs>
+    <style>
+      .bg { fill: #14151A; }
+      .panel { fill: #1B1D24; stroke: #2C2F3A; stroke-width: 1.5; rx: 10; }
+      .panel-gold { fill: #1B1D24; stroke: #D4AF37; stroke-width: 2; rx: 10; }
+      .panel-warn { fill: #231B1E; stroke: #E06C75; stroke-width: 1.8; rx: 10; }
+      .panel-ok { fill: #17221F; stroke: #34D399; stroke-width: 1.8; rx: 10; }
+      .badge-gold { fill: #D4AF37; rx: 4; }
+      .badge-dark { fill: #252834; stroke: #3A3F52; stroke-width: 1; rx: 4; }
+      .badge-warn { fill: #3B2026; stroke: #E06C75; stroke-width: 1; rx: 4; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #F5F5F7; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #A0A4B8; }
+      .sec-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #D4AF37; letter-spacing: 0.4px; }
+      .box-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #F5F5F7; }
+      .box-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #C8CCD8; }
+      .box-muted { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #9CA3AF; }
+      .code { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; fill: #E5C07B; }
+      .warn-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #FCA5A5; }
+      .ok-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #6EE7B7; }
+      .badge-txt-dark { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #14151A; }
+      .badge-txt-light { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #E5E7EB; }
+      .arrow { stroke: #D4AF37; stroke-width: 2.2; fill: none; marker-end: url(#arrow-gold); }
+      .arrow-muted { stroke: #6B7280; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrow-gray); }
+      .arrow-warn { stroke: #E06C75; stroke-width: 2; stroke-dasharray: 4 3; fill: none; marker-end: url(#arrow-red); }
+    </style>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D4AF37" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B7280" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E06C75" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1200" height="680" />
+
+  <!-- Header -->
+  <text class="title" x="36" y="44">Torre de Controle — Arquitetura de Monitoramento SLA &amp; OTIF</text>
+  <text class="subtitle" x="36" y="66">Fluxo local offline: geração de entregas → persistência SQLite → validações/bloqueios → consultas SQL (CTEs &amp; Window Functions) → painel e CLI</text>
+  <line x1="36" y1="82" x2="1164" y2="82" stroke="#2C2F3A" stroke-width="1.5" />
+
+  <!-- Column Headers -->
+  <text class="sec-title" x="36" y="110">1. INGESTÃO &amp; DADOS</text>
+  <text class="sec-title" x="330" y="110">2. VALIDAÇÃO &amp; BLOQUEIOS</text>
+  <text class="sec-title" x="624" y="110">3. MOTOR ANALÍTICO SQL</text>
+  <text class="sec-title" x="918" y="110">4. SAÍDAS &amp; AUDITORIA</text>
+
+  <!-- STAGE 1: Ingestion & Storage -->
+  <rect class="panel" x="36" y="126" width="256" height="236" />
+  <rect class="badge-gold" x="52" y="142" width="118" height="20" />
+  <text class="badge-txt-dark" x="61" y="156">src/database.py</text>
+  <text class="box-title" x="52" y="186">Geração Operacional</text>
+  <text class="code" x="52" y="206">gerar_dados_operacionais()</text>
+  <text class="box-text" x="52" y="228">• 10.000 entregas (seed=42)</text>
+  <text class="box-text" x="52" y="248">• 5 hubs e 4 transportadoras</text>
+  <text class="box-text" x="52" y="268">• SLAs de 24h / 48h / 72h</text>
+  <text class="box-text" x="52" y="288">• Regras: status_sla, in_full</text>
+  <text class="box-text" x="52" y="308">• Penalidade: R$ 15 + 4%</text>
+  <text class="box-muted" x="52" y="334">Gargalos: HUB-NSR-03 (1.28x)</text>
+  <text class="box-muted" x="52" y="350">e TransRápido RS (1.25x)</text>
+
+  <rect class="panel-gold" x="36" y="388" width="256" height="176" />
+  <rect class="badge-dark" x="52" y="404" width="142" height="20" />
+  <text class="badge-txt-light" x="60" y="418">data/operacoes_sla.db</text>
+  <text class="box-title" x="52" y="446">SQLite + Índices</text>
+  <text class="code" x="52" y="466">inicializar_banco()</text>
+  <text class="box-text" x="52" y="488">• Tabela: entregas</text>
+  <text class="box-text" x="52" y="508">• idx_entregas_data</text>
+  <text class="box-text" x="52" y="528">• idx_entregas_hub</text>
+  <text class="box-text" x="52" y="548">• idx_entregas_transp</text>
+
+  <!-- Arrow 1 -> 2 (vertical inside col 1) -->
+  <path class="arrow" d="M 164 362 L 164 384" />
+
+  <!-- STAGE 2: Validations & Guards -->
+  <rect class="panel" x="330" y="126" width="256" height="180" />
+  <rect class="badge-dark" x="346" y="142" width="136" height="20" />
+  <text class="badge-txt-light" x="355" y="156">app.py (Sidebar)</text>
+  <text class="box-title" x="346" y="186">Filtro Operacional</text>
+  <text class="box-text" x="346" y="208">• Seleção de Hubs de Origem</text>
+  <text class="box-text" x="346" y="228">• Seleção de Transportadoras</text>
+  <rect class="badge-warn" x="346" y="246" width="224" height="44" />
+  <text class="warn-text" x="356" y="264">Bloqueio de UI (st.warning):</text>
+  <text class="box-muted" x="356" y="281">Interrompe se filtro estiver vazio</text>
+
+  <rect class="panel-warn" x="330" y="330" width="256" height="234" />
+  <rect class="badge-gold" x="346" y="346" width="112" height="20" />
+  <text class="badge-txt-dark" x="355" y="360">src/queries.py</text>
+  <text class="box-title" x="346" y="390">Guardas de Consulta SQL</text>
+  <text class="box-text" x="346" y="414">1. Whitelist de queries:</text>
+  <text class="code" x="356" y="432">ValueError se não mapeada</text>
+  <text class="box-text" x="346" y="458">2. Binding parametrizado (?):</text>
+  <text class="code" x="356" y="476">params=[*hubs, *transp]</text>
+  <text class="box-text" x="346" y="502">3. Integridade matemática:</text>
+  <text class="code" x="356" y="520">NULLIF(..., 0) / COALESCE</text>
+  <text class="box-muted" x="346" y="548">Evita SQL Injection e div/zero</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <path class="arrow" d="M 292 476 L 312 476 L 312 216 L 326 216" />
+  <path class="arrow" d="M 458 306 L 458 326" />
+
+  <!-- STAGE 3: SQL Analytical Engine -->
+  <rect class="panel-gold" x="624" y="126" width="256" height="438" />
+  <rect class="badge-gold" x="640" y="142" width="160" height="20" />
+  <text class="badge-txt-dark" x="649" y="156">CTEs &amp; Window Functions</text>
+  <text class="box-title" x="640" y="186">4 Consultas Analíticas</text>
+
+  <!-- Query Cards -->
+  <rect class="badge-dark" x="640" y="204" width="224" height="74" />
+  <text class="code" x="652" y="224">kpis_gerais</text>
+  <text class="box-text" x="652" y="244">CTE base_metricas → SLA %, OTIF %,</text>
+  <text class="box-text" x="652" y="262">quebras, atraso médio e multas</text>
+
+  <rect class="badge-dark" x="640" y="290" width="224" height="74" />
+  <text class="code" x="652" y="310">ranking_hubs</text>
+  <text class="box-text" x="652" y="330">RANK() OVER + SUM() OVER ()</text>
+  <text class="box-text" x="652" y="348">Criticidade e % da perda por hub</text>
+
+  <rect class="badge-dark" x="640" y="376" width="224" height="74" />
+  <text class="code" x="652" y="396">pareto_ocorrencias</text>
+  <text class="box-text" x="652" y="416">SUM(custo) OVER ORDER BY</text>
+  <text class="box-text" x="652" y="434">Acumulado de causas (QUEBRA_SLA)</text>
+
+  <rect class="badge-dark" x="640" y="462" width="224" height="84" />
+  <text class="code" x="652" y="482">evolucao_semanal</text>
+  <text class="box-text" x="652" y="502">LAG(sla_pct) OVER (ORDER BY)</text>
+  <text class="box-text" x="652" y="520">Tendência semanal e variação</text>
+  <text class="box-muted" x="652" y="536">em pontos percentuais (variacao_pp)</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <path class="arrow" d="M 586 446 L 620 446" />
+
+  <!-- STAGE 4: Outputs -->
+  <rect class="panel" x="918" y="126" width="246" height="248" />
+  <rect class="badge-gold" x="934" y="142" width="122" height="20" />
+  <text class="badge-txt-dark" x="943" y="156">app.py (Streamlit)</text>
+  <text class="box-title" x="934" y="186">Torre de Controle UI</text>
+  <text class="box-text" x="934" y="208">• 5 cards de KPIs executivos</text>
+  <text class="box-text" x="934" y="228">• Plotly: Impacto por Hub</text>
+  <text class="box-text" x="934" y="248">• Plotly: Pareto de Causas</text>
+  <text class="box-text" x="934" y="268">• Plotly: Evolução Semanal</text>
+  <text class="box-text" x="934" y="288">• Expander de Auditoria SQL</text>
+  <text class="box-muted" x="934" y="314">(exibe query formatada +</text>
+  <text class="box-muted" x="934" y="330">tabela resultante por aba)</text>
+  <text class="ok-text" x="934" y="358">Tema: #14151A + #D4AF37</text>
+
+  <rect class="panel-ok" x="918" y="394" width="246" height="170" />
+  <rect class="badge-dark" x="934" y="410" width="152" height="20" />
+  <text class="badge-txt-light" x="942" y="424">scripts/demo_run.py</text>
+  <text class="box-title" x="934" y="452">Demo CLI Offline</text>
+  <text class="box-text" x="934" y="474">• Banco temporário / dados seguros</text>
+  <text class="box-text" x="934" y="494">• Executa as 4 consultas SQL</text>
+  <text class="box-text" x="934" y="514">• Alerta de desvio/anomalia SLA</text>
+  <text class="box-text" x="934" y="534">• Validação de parâmetros inválidos</text>
+  <text class="ok-text" x="934" y="554">Pronto para print / GIF</text>
+
+  <!-- Arrows Col 3 -> Col 4 -->
+  <path class="arrow" d="M 880 250 L 914 250" />
+  <path class="arrow" d="M 880 478 L 914 478" />
+
+  <!-- Footer -->
+  <rect class="panel" x="36" y="588" width="1128" height="62" />
+  <text class="box-title" x="54" y="614">Stack Local &amp; Execução:</text>
+  <text class="box-text" x="236" y="614">Python + Pandas + NumPy + SQLite + Plotly + Streamlit (100% local, sem dependência de API externa)</text>
+  <text class="box-muted" x="54" y="636">Nota de estrutura: filtros vazios bloqueiam consulta na UI; queries usam parâmetros posicionais (?) e tratam divisão por zero via NULLIF.</text>
+</svg>
