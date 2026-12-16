@@ -62,6 +62,8 @@ monitoramento-sla-operacional/
 ### 1. Pré-requisitos e instalação
 
 ```bash
+git clone https://github.com/matheusscherer/monitoramento-sla-operacional.git
+cd monitoramento-sla-operacional
 python -m venv .venv
 ```
 
